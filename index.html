@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b68">
+  <meta name="description" content="A simple local digital bulletin board for barangay announcements.">
+  <title>Barangay Announcement Board</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand"><div class="brand-mark" aria-hidden="true">▤</div><div><div class="eyebrow">Community information hub</div><h1 id="barangayHeading">Barangay Announcement Board</h1><p>Important community updates, organized in one simple place.</p></div></div>
+    </div>
+  </header>
+  <main class="container">
+    <section class="toolbar" aria-label="Announcement management">
+      <div class="toolbar-copy"><strong>Keep the community informed</strong><span>Post a notice or browse the latest barangay updates.</span></div>
+      <button class="btn btn-primary" id="openCreate">＋ Create announcement</button>
+    </section>
+    <section class="stats" aria-label="Announcement summary">
+      <div class="stat"><span>Total announcements</span><strong id="totalCount">0</strong></div>
+      <div class="stat"><span>Community updates</span><strong id="communityCount">0</strong></div>
+      <div class="stat"><span>Health and services</span><strong id="serviceCount">0</strong></div>
+    </section>
+    <section>
+      <div class="section-head"><div><h2>Latest announcements</h2><p>Browse notices saved on this device.</p></div></div>
+      <div class="filters">
+        <div class="search-wrap"><input class="field" id="searchInput" type="search" placeholder="Search announcements..." aria-label="Search announcements"></div>
+        <div class="filter-wrap"><select class="field" id="categoryFilter" aria-label="Filter by category"><option value="all">All categories</option><option>Community</option><option>Events</option><option>Health</option><option>Public Services</option><option>Others</option></select></div>
+        <div class="filter-wrap"><select class="field" id="sortFilter" aria-label="Sort announcements"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="title">Title A–Z</option></select></div>
+      </div>
+      <div class="grid" id="announcementList" aria-live="polite"></div>
+    </section>
+    <aside class="note"><strong>Prototype notice:</strong> Announcements are saved in this browser using localStorage. They are not automatically shared with other devices or residents. This prototype does not provide user accounts or verify who is authorized to post.</aside>
+    <div class="footer">Barangay Announcement Board · Student community web app prototype</div>
+  </main>
+
+  <dialog id="announcementDialog" aria-labelledby="dialogTitle">
+    <div class="modal-head"><div><h2 id="dialogTitle">Create announcement</h2><p>Complete the details below. Fields marked * are required.</p></div><button class="close" id="closeDialog" aria-label="Close dialog">×</button></div>
+    <form id="announcementForm" class="form-body">
+      <input type="hidden" id="announcementId">
+      <div class="form-row"><label for="title">Announcement title <span class="required">*</span></label><input class="field" id="title" maxlength="90" required placeholder="e.g. Barangay clean-up drive"><div class="hint">Use a short, clear title (maximum 90 characters).</div></div>
+      <div class="form-row"><label for="description">Description <span class="required">*</span></label><textarea class="field" id="description" rows="5" maxlength="1200" required placeholder="Write the important details, location, and any instructions..."></textarea><div class="hint">Maximum 1,200 characters.</div></div>
+      <div class="form-row"><label for="category">Category <span class="required">*</span></label><select class="field" id="category" required><option value="">Choose a category</option><option>Community</option><option>Events</option><option>Health</option><option>Public Services</option><option>Others</option></select></div>
+      <div class="form-row"><label for="date">Date of announcement <span class="required">*</span></label><input class="field" id="date" type="date" required></div>
+      <div class="form-actions"><button type="button" class="btn btn-light" id="cancelDialog">Cancel</button><button type="submit" class="btn btn-primary" id="saveButton">Publish announcement</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="script.js"></script>
+    
+  </script>
+</body>
+</html>
